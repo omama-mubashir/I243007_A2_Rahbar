@@ -1,0 +1,261 @@
+{
+  "batch_name": "batch_a",
+  "total_evaluated": 9,
+  "passed_count": 9,
+  "failed_count": 0,
+  "quarantined_files": [],
+  "results": [
+    {
+      "source": "undergraduate-academic-rules-aug-2023.pdf",
+      "passed": true,
+      "quarantined": false,
+      "injection_detected": false,
+      "quality": {
+        "passed": true,
+        "reason": "Quality standards met"
+      },
+      "completeness": {
+        "passed": true,
+        "reason": "All required metadata present and text complete"
+      },
+      "recency": {
+        "passed": true,
+        "reason": "Document version 2023-08 is superseded by latest version 2026-06 (marked for archival)"
+      },
+      "uniqueness": {
+        "passed": true,
+        "reason": "Unique content verified"
+      },
+      "details": {
+        "version": "2023-08",
+        "superseded": true,
+        "length_chars": 1621,
+        "pages": 26
+      }
+    },
+    {
+      "source": "academic-rules-handbook-jun-2026.pdf",
+      "passed": true,
+      "quarantined": false,
+      "injection_detected": false,
+      "quality": {
+        "passed": true,
+        "reason": "Quality standards met"
+      },
+      "completeness": {
+        "passed": true,
+        "reason": "All required metadata present and text complete"
+      },
+      "recency": {
+        "passed": true,
+        "reason": "Document version is current"
+      },
+      "uniqueness": {
+        "passed": true,
+        "reason": "Unique content verified"
+      },
+      "details": {
+        "version": "2026-06",
+        "superseded": false,
+        "length_chars": 94185,
+        "pages": 58
+      }
+    },
+    {
+      "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+      "passed": true,
+      "quarantined": false,
+      "injection_detected": false,
+      "quality": {
+        "passed": true,
+        "reason": "Quality standards met"
+      },
+      "completeness": {
+        "passed": true,
+        "reason": "All required metadata present and text complete"
+      },
+      "recency": {
+        "passed": true,
+        "reason": "Document version 2026 is superseded by latest version 2026-06 (marked for archival)"
+      },
+      "uniqueness": {
+        "passed": true,
+        "reason": "Unique content verified"
+      },
+      "details": {
+        "version": "2026",
+        "superseded": true,
+        "length_chars": 22147,
+        "pages": 5
+      }
+    },
+    {
+      "source": "student-handbook-jun-2026.pdf",
+      "passed": true,
+      "quarantined": false,
+      "injection_detected": false,
+      "quality": {
+        "passed": true,
+        "reason": "Quality standards met"
+      },
+      "completeness": {
+        "passed": true,
+        "reason": "All required metadata present and text complete"
+      },
+      "recency": {
+        "passed": true,
+        "reason": "Document version is current"
+      },
+      "uniqueness": {
+        "passed": true,
+        "reason": "Unique content verified"
+      },
+      "details": {
+        "version": "2026-06",
+        "superseded": false,
+        "length_chars": 139729,
+        "pages": 64
+      }
+    },
+    {
+      "source": "annual-report-2019-20.pdf",
+      "passed": true,
+      "quarantined": false,
+      "injection_detected": false,
+      "quality": {
+        "passed": true,
+        "reason": "Quality standards met"
+      },
+      "completeness": {
+        "passed": true,
+        "reason": "All required metadata present and text complete"
+      },
+      "recency": {
+        "passed": true,
+        "reason": "Document version 2019-20 is superseded by latest version 2023-24 (marked for archival)"
+      },
+      "uniqueness": {
+        "passed": true,
+        "reason": "Unique content verified"
+      },
+      "details": {
+        "version": "2019-20",
+        "superseded": true,
+        "length_chars": 50454,
+        "pages": 33
+      }
+    },
+    {
+      "source": "annual-report-2023-24.pdf",
+      "passed": true,
+      "quarantined": false,
+      "injection_detected": false,
+      "quality": {
+        "passed": true,
+        "reason": "Quality standards met"
+      },
+      "completeness": {
+        "passed": true,
+        "reason": "All required metadata present and text complete"
+      },
+      "recency": {
+        "passed": true,
+        "reason": "Document version is current"
+      },
+      "uniqueness": {
+        "passed": true,
+        "reason": "Unique content verified"
+      },
+      "details": {
+        "version": "2023-24",
+        "superseded": false,
+        "length_chars": 199973,
+        "pages": 85
+      }
+    },
+    {
+      "source": "fee-structure-page.html",
+      "passed": true,
+      "quarantined": false,
+      "injection_detected": false,
+      "quality": {
+        "passed": true,
+        "reason": "Quality standards met"
+      },
+      "completeness": {
+        "passed": true,
+        "reason": "All required metadata present and text complete"
+      },
+      "recency": {
+        "passed": true,
+        "reason": "Document version is current"
+      },
+      "uniqueness": {
+        "passed": true,
+        "reason": "Unique content verified"
+      },
+      "details": {
+        "version": "2026-27",
+        "superseded": false,
+        "length_chars": 7686,
+        "pages": 1
+      }
+    },
+    {
+      "source": "grading-page.html",
+      "passed": true,
+      "quarantined": false,
+      "injection_detected": false,
+      "quality": {
+        "passed": true,
+        "reason": "Quality standards met"
+      },
+      "completeness": {
+        "passed": true,
+        "reason": "All required metadata present and text complete"
+      },
+      "recency": {
+        "passed": true,
+        "reason": "Document version is current"
+      },
+      "uniqueness": {
+        "passed": true,
+        "reason": "Unique content verified"
+      },
+      "details": {
+        "version": "2026",
+        "superseded": false,
+        "length_chars": 8864,
+        "pages": 1
+      }
+    },
+    {
+      "source": "faculty-entrepreneurship-and-technical-start-ups-policy.pdf",
+      "passed": true,
+      "quarantined": false,
+      "injection_detected": false,
+      "quality": {
+        "passed": true,
+        "reason": "Quality standards met"
+      },
+      "completeness": {
+        "passed": true,
+        "reason": "All required metadata present and text complete"
+      },
+      "recency": {
+        "passed": true,
+        "reason": "Document version is current"
+      },
+      "uniqueness": {
+        "passed": true,
+        "reason": "Unique content verified"
+      },
+      "details": {
+        "version": "2022-05",
+        "superseded": false,
+        "length_chars": 463,
+        "pages": 8
+      }
+    }
+  ]
+}

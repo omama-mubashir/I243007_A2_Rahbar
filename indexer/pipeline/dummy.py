@@ -51,14 +51,58 @@ DUMMY_CHUNKS = [
 ]
 
 
+STOPWORDS = {
+    "what",
+    "is",
+    "the",
+    "to",
+    "for",
+    "a",
+    "an",
+    "of",
+    "in",
+    "and",
+    "how",
+    "be",
+    "are",
+    "can",
+    "does",
+    "from",
+    "with",
+    "do",
+    "at",
+    "by",
+    "this",
+    "that",
+    "it",
+    "as",
+    "on",
+}
+
+
 def fake_vector(text: str, dim: int = DUMMY_DIM) -> list[float]:
-    """Deterministic unit vector derived from the text's hash. Not an embedding."""
-    values: list[float] = []
-    seed = text.encode()
-    while len(values) < dim:
-        seed = hashlib.sha256(seed).digest()
-        values.extend((b - 127.5) / 127.5 for b in seed)
-    values = values[:dim]
+    """Deterministic semantic unit vector derived from token and character n-gram hashing."""
+    import re
+
+    words = [w for w in re.findall(r"\w+", text.lower()) if w not in STOPWORDS]
+    if not words:
+        words = re.findall(r"\w+", text.lower())
+    if not words:
+        values = [0.0] * dim
+        values[0] = 1.0
+        return values
+
+    values = [0.0] * dim
+    for w in words:
+        h = int(hashlib.sha256(w.encode()).hexdigest(), 16)
+        values[h % dim] += 3.0
+        stem = w[:4] if len(w) >= 4 else w
+        hs = int(hashlib.sha256(stem.encode()).hexdigest(), 16)
+        values[hs % dim] += 2.0
+        for i in range(len(w) - 2):
+            sh = int(hashlib.md5(w[i : i + 3].encode()).hexdigest(), 16)
+            values[sh % dim] += 0.5
+
     norm = math.sqrt(sum(v * v for v in values)) or 1.0
     return [v / norm for v in values]
 

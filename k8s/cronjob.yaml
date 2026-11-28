@@ -1,0 +1,55 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: rahbar-reindex-cronjob
+  namespace: rahbar
+  labels:
+    app.kubernetes.io/name: rahbar-reindex-cronjob
+    app.kubernetes.io/component: indexer
+spec:
+  schedule: "0 2 * * *"   # Nightly at 02:00 AM
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      template:
+        metadata:
+          labels:
+            app.kubernetes.io/name: rahbar-reindex-cronjob
+        spec:
+          serviceAccountName: rahbar-indexer
+          restartPolicy: OnFailure
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10001
+            runAsGroup: 10001
+            fsGroup: 10001
+          containers:
+            - name: indexer
+              image: omamamubashir/rahbar-indexer:latest
+              imagePullPolicy: IfNotPresent
+              command: ["python", "-m", "indexer.pipeline.run", "--batch", "batch_a", "--corpus", "/data/corpus"]
+              envFrom:
+                - configMapRef:
+                    name: rahbar-config
+              env:
+                - name: CHROMA_HOST
+                  value: "chroma"
+                - name: CHROMA_PORT
+                  value: "8000"
+              resources:
+                requests:
+                  cpu: 250m
+                  memory: 512Mi
+                limits:
+                  cpu: 1000m
+                  memory: 1536Mi
+              volumeMounts:
+                - name: shared-data
+                  mountPath: /data
+          volumes:
+            - name: shared-data
+              persistentVolumeClaim:
+                claimName: rahbar-data-pvc

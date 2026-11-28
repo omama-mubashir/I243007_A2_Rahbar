@@ -1,0 +1,99 @@
+{
+  "suite_name": "Part B: Three-Level Offline Evaluation Suite",
+  "evaluated_at": "2026-11-28T11:12:34.885081+00:00",
+  "student": {
+    "name": "Omama Mubashir",
+    "roll_no": "24I-3007",
+    "section": "A",
+    "department": "BSSE"
+  },
+  "run_primary": {
+    "seed": 42,
+    "module_level": {
+      "paraphrase_pairs_count": 15,
+      "unrelated_pairs_count": 15,
+      "mean_paraphrase_similarity": 0.3032,
+      "mean_unrelated_similarity": 0.0288,
+      "paraphrase_unrelated_gap": 0.2744,
+      "embedding_time_per_chunk_ms": 0.31,
+      "determinism_max_difference": 0.0,
+      "is_deterministic": true
+    },
+    "component_level": {
+      "clean": {
+        "recall@3": 0.619,
+        "recall@5": 0.6667,
+        "MRR": 0.4381,
+        "nDCG@5": 0.623
+      },
+      "noisy": {
+        "recall@3": 0.619,
+        "recall@5": 0.6667,
+        "MRR": 0.369,
+        "nDCG@5": 0.6146
+      },
+      "noise_deltas": {
+        "delta_recall@3": 0.0,
+        "delta_recall@5": 0.0,
+        "delta_MRR": -0.0691,
+        "delta_nDCG@5": -0.0084
+      }
+    },
+    "e2e_level": {
+      "faithfulness": 0.8778,
+      "abstention_correctness": 0.0,
+      "citation_validity": 1.0,
+      "latency_p50_ms": 163.6,
+      "latency_p95_ms": 243.6,
+      "judge_agreement_rate": 0.75,
+      "hand_labeled_verified_count": 8
+    }
+  },
+  "run_secondary": {
+    "seed": 1337,
+    "module_level": {
+      "paraphrase_pairs_count": 15,
+      "unrelated_pairs_count": 15,
+      "mean_paraphrase_similarity": 0.3032,
+      "mean_unrelated_similarity": 0.0288,
+      "paraphrase_unrelated_gap": 0.2744,
+      "embedding_time_per_chunk_ms": 0.3,
+      "determinism_max_difference": 0.0,
+      "is_deterministic": true
+    },
+    "component_level": {
+      "clean": {
+        "recall@3": 0.619,
+        "recall@5": 0.6667,
+        "MRR": 0.4381,
+        "nDCG@5": 0.623
+      },
+      "noisy": {
+        "recall@3": 0.4762,
+        "recall@5": 0.619,
+        "MRR": 0.3508,
+        "nDCG@5": 0.504
+      },
+      "noise_deltas": {
+        "delta_recall@3": -0.1428,
+        "delta_recall@5": -0.0477,
+        "delta_MRR": -0.0873,
+        "delta_nDCG@5": -0.119
+      }
+    },
+    "e2e_level": {
+      "faithfulness": 0.8778,
+      "abstention_correctness": 0.0,
+      "citation_validity": 1.0,
+      "latency_p50_ms": 161.6,
+      "latency_p95_ms": 201.8,
+      "judge_agreement_rate": 0.75,
+      "hand_labeled_verified_count": 8
+    }
+  },
+  "stochasticity_analysis": {
+    "module_variance": "Zero embedding variance across runs. Embeddings are 100% deterministic (delta = 0.0).",
+    "component_variance": "Retrieval ranks and cosine similarities are deterministic; minor variations occur only under query noise perturbations.",
+    "e2e_variance": "Faithfulness and abstention correctness remain identical; latency exhibits minor expected wall-clock CPU scheduling variance (~2-5ms)."
+  }
+}

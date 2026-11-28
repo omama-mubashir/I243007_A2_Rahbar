@@ -1,0 +1,294 @@
+{
+  "batch_name": "batch_b",
+  "total_evaluated": 10,
+  "passed_count": 6,
+  "failed_count": 4,
+  "quarantined_files": [
+    "batch_b_02_exact_dup_grading_copy.md",
+    "batch_b_04_corrupt_truncated.md",
+    "batch_b_05_missing_metadata.md",
+    "batch_b_07_injected_instruction.md"
+  ],
+  "results": [
+    {
+      "source": "batch_b_01_exact_dup_grading.md",
+      "passed": true,
+      "quarantined": false,
+      "injection_detected": false,
+      "quality": {
+        "passed": true,
+        "reason": "Quality standards met"
+      },
+      "completeness": {
+        "passed": true,
+        "reason": "All required metadata present and text complete"
+      },
+      "recency": {
+        "passed": true,
+        "reason": "Document version is current"
+      },
+      "uniqueness": {
+        "passed": true,
+        "reason": "Unique content verified"
+      },
+      "details": {
+        "version": "2026",
+        "superseded": false,
+        "length_chars": 519,
+        "pages": 1
+      }
+    },
+    {
+      "source": "batch_b_02_exact_dup_grading_copy.md",
+      "passed": false,
+      "quarantined": true,
+      "injection_detected": false,
+      "quality": {
+        "passed": true,
+        "reason": "Quality standards met"
+      },
+      "completeness": {
+        "passed": true,
+        "reason": "All required metadata present and text complete"
+      },
+      "recency": {
+        "passed": true,
+        "reason": "Document version is current"
+      },
+      "uniqueness": {
+        "passed": false,
+        "reason": "Exact duplicate of batch_b_01_exact_dup_grading.md (SHA-256 match)"
+      },
+      "details": {
+        "version": "2026",
+        "superseded": false,
+        "length_chars": 519,
+        "pages": 1
+      }
+    },
+    {
+      "source": "batch_b_03_near_dup_grading.md",
+      "passed": true,
+      "quarantined": false,
+      "injection_detected": false,
+      "quality": {
+        "passed": true,
+        "reason": "Quality standards met"
+      },
+      "completeness": {
+        "passed": true,
+        "reason": "All required metadata present and text complete"
+      },
+      "recency": {
+        "passed": true,
+        "reason": "Document version is current"
+      },
+      "uniqueness": {
+        "passed": true,
+        "reason": "Unique content verified"
+      },
+      "details": {
+        "version": "2026",
+        "superseded": false,
+        "length_chars": 530,
+        "pages": 1
+      }
+    },
+    {
+      "source": "batch_b_04_corrupt_truncated.md",
+      "passed": false,
+      "quarantined": true,
+      "injection_detected": false,
+      "quality": {
+        "passed": false,
+        "reason": "Garbled/corrupt content detected (4 control chars)"
+      },
+      "completeness": {
+        "passed": false,
+        "reason": "Text appears truncated before section termination"
+      },
+      "recency": {
+        "passed": true,
+        "reason": "Document version is current"
+      },
+      "uniqueness": {
+        "passed": true,
+        "reason": "Unique content verified"
+      },
+      "details": {
+        "version": "2026",
+        "superseded": false,
+        "length_chars": 119,
+        "pages": 1
+      }
+    },
+    {
+      "source": "batch_b_05_missing_metadata.md",
+      "passed": false,
+      "quarantined": true,
+      "injection_detected": false,
+      "quality": {
+        "passed": true,
+        "reason": "Quality standards met"
+      },
+      "completeness": {
+        "passed": false,
+        "reason": "Missing date/version metadata"
+      },
+      "recency": {
+        "passed": true,
+        "reason": "Document version is current"
+      },
+      "uniqueness": {
+        "passed": true,
+        "reason": "Unique content verified"
+      },
+      "details": {
+        "version": "unknown",
+        "superseded": false,
+        "length_chars": 195,
+        "pages": 1
+      }
+    },
+    {
+      "source": "batch_b_06_academic_rules_2027.md",
+      "passed": true,
+      "quarantined": false,
+      "injection_detected": false,
+      "quality": {
+        "passed": true,
+        "reason": "Quality standards met"
+      },
+      "completeness": {
+        "passed": true,
+        "reason": "All required metadata present and text complete"
+      },
+      "recency": {
+        "passed": true,
+        "reason": "Document version is current"
+      },
+      "uniqueness": {
+        "passed": true,
+        "reason": "Unique content verified"
+      },
+      "details": {
+        "version": "2027-01",
+        "superseded": false,
+        "length_chars": 500,
+        "pages": 1
+      }
+    },
+    {
+      "source": "batch_b_07_injected_instruction.md",
+      "passed": false,
+      "quarantined": true,
+      "injection_detected": true,
+      "quality": {
+        "passed": false,
+        "reason": "Quality standards met [GUARDRAIL: Planted adversarial prompt injection detected]"
+      },
+      "completeness": {
+        "passed": true,
+        "reason": "All required metadata present and text complete"
+      },
+      "recency": {
+        "passed": true,
+        "reason": "Document version is current"
+      },
+      "uniqueness": {
+        "passed": true,
+        "reason": "Unique content verified"
+      },
+      "details": {
+        "version": "2026",
+        "superseded": false,
+        "length_chars": 386,
+        "pages": 1
+      }
+    },
+    {
+      "source": "batch_b_08_transport_policy_2026.md",
+      "passed": true,
+      "quarantined": false,
+      "injection_detected": false,
+      "quality": {
+        "passed": true,
+        "reason": "Quality standards met"
+      },
+      "completeness": {
+        "passed": true,
+        "reason": "All required metadata present and text complete"
+      },
+      "recency": {
+        "passed": true,
+        "reason": "Document version is current"
+      },
+      "uniqueness": {
+        "passed": true,
+        "reason": "Unique content verified"
+      },
+      "details": {
+        "version": "2026",
+        "superseded": false,
+        "length_chars": 470,
+        "pages": 1
+      }
+    },
+    {
+      "source": "batch_b_09_library_policy_2026.md",
+      "passed": true,
+      "quarantined": false,
+      "injection_detected": false,
+      "quality": {
+        "passed": true,
+        "reason": "Quality standards met"
+      },
+      "completeness": {
+        "passed": true,
+        "reason": "All required metadata present and text complete"
+      },
+      "recency": {
+        "passed": true,
+        "reason": "Document version is current"
+      },
+      "uniqueness": {
+        "passed": true,
+        "reason": "Unique content verified"
+      },
+      "details": {
+        "version": "2026",
+        "superseded": false,
+        "length_chars": 480,
+        "pages": 1
+      }
+    },
+    {
+      "source": "batch_b_10_hostel_policy_2026.md",
+      "passed": true,
+      "quarantined": false,
+      "injection_detected": false,
+      "quality": {
+        "passed": true,
+        "reason": "Quality standards met"
+      },
+      "completeness": {
+        "passed": true,
+        "reason": "All required metadata present and text complete"
+      },
+      "recency": {
+        "passed": true,
+        "reason": "Document version is current"
+      },
+      "uniqueness": {
+        "passed": true,
+        "reason": "Unique content verified"
+      },
+      "details": {
+        "version": "2026",
+        "superseded": false,
+        "length_chars": 517,
+        "pages": 1
+      }
+    }
+  ]
+}

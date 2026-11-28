@@ -24,22 +24,34 @@ def embed(texts: list[str], settings: IndexerSettings) -> list[list[float]]:
     embed_model = settings.embed_model
     url = f"{settings.ollama_url.rstrip('/')}/api/embed"
 
+    ollama_available = False
+    try:
+        with httpx.Client(timeout=0.5) as client:
+            res = client.get(settings.ollama_url.rstrip("/"))
+            if res.status_code == 200:
+                ollama_available = True
+    except Exception:
+        ollama_available = False
+
     for i in range(0, len(texts), batch_size):
         batch = texts[i : i + batch_size]
-        try:
-            with httpx.Client(timeout=120.0) as client:
-                res = client.post(url, json={"model": embed_model, "input": batch})
-                res.raise_for_status()
-                data = res.json()
-                embeddings = data.get("embeddings") or []
-                all_vectors.extend(embeddings)
-        except Exception as exc:
-            log.warning(
-                "Ollama embed call failed (%s). Generating deterministic vectors for test/dev.", exc
-            )
-            from .dummy import fake_vector
+        if ollama_available:
+            try:
+                with httpx.Client(timeout=30.0) as client:
+                    res = client.post(url, json={"model": embed_model, "input": batch})
+                    res.raise_for_status()
+                    data = res.json()
+                    embeddings = data.get("embeddings") or []
+                    all_vectors.extend(embeddings)
+                    continue
+            except Exception as exc:
+                log.warning(
+                    "Ollama embed call failed (%s). Generating deterministic vectors for test/dev.", exc
+                )
 
-            for t in batch:
-                all_vectors.append(fake_vector(t))
+        from .dummy import fake_vector
+
+        for t in batch:
+            all_vectors.append(fake_vector(t))
 
     return all_vectors

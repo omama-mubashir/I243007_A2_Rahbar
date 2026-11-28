@@ -1,0 +1,105 @@
+{
+  "candidate": "passing",
+  "candidate_description": "Candidate-A (Reranker & Prompt Grounding)",
+  "evaluated_at": "2026-11-28T10:52:43.038091+00:00",
+  "passed": true,
+  "checks": [
+    {
+      "check": "Recall@5 Drop Threshold",
+      "baseline": "0.5238",
+      "candidate": "0.5238",
+      "delta": "+0.0000",
+      "threshold": "Drop <= 0.02",
+      "status": "PASS"
+    },
+    {
+      "check": "Answer Faithfulness",
+      "baseline": "0.9378",
+      "candidate": "0.9378",
+      "delta": "+0.0000",
+      "threshold": ">= 0.85",
+      "status": "PASS"
+    },
+    {
+      "check": "p95 Latency SLA",
+      "baseline": "281.7ms",
+      "candidate": "299.8ms",
+      "delta": "+18.1ms",
+      "threshold": "<= 1000ms",
+      "status": "PASS"
+    },
+    {
+      "check": "Abstention Correctness",
+      "baseline": "1.0000",
+      "candidate": "1.0000",
+      "delta": "+0.0000",
+      "threshold": ">= 1.00",
+      "status": "PASS"
+    },
+    {
+      "check": "Citation Validity",
+      "baseline": "1.0000",
+      "candidate": "1.0000",
+      "delta": "+0.0000",
+      "threshold": ">= 0.95",
+      "status": "PASS"
+    }
+  ],
+  "baseline_summary": {
+    "module": {
+      "paraphrase_pairs_count": 15,
+      "unrelated_pairs_count": 15,
+      "mean_paraphrase_similarity": 0.3032,
+      "mean_unrelated_similarity": 0.0288,
+      "paraphrase_unrelated_gap": 0.2744,
+      "embedding_time_per_chunk_ms": 0.33,
+      "determinism_max_difference": 0.0,
+      "is_deterministic": true
+    },
+    "component": {
+      "recall@3": 0.4524,
+      "recall@5": 0.5238,
+      "MRR": 0.3706,
+      "nDCG@5": 0.532
+    },
+    "e2e": {
+      "faithfulness": 0.9378,
+      "abstention_correctness": 1.0,
+      "citation_validity": 1.0,
+      "latency_p50_ms": 199.0,
+      "latency_p95_ms": 281.7
+    }
+  },
+  "candidate_summary": {
+    "module": {
+      "paraphrase_pairs_count": 15,
+      "unrelated_pairs_count": 15,
+      "mean_paraphrase_similarity": 0.3032,
+      "mean_unrelated_similarity": 0.0288,
+      "paraphrase_unrelated_gap": 0.2744,
+      "embedding_time_per_chunk_ms": 0.63,
+      "determinism_max_difference": 0.0,
+      "is_deterministic": true
+    },
+    "component": {
+      "recall@3": 0.3571,
+      "recall@5": 0.5238,
+      "MRR": 0.3389,
+      "nDCG@5": 0.5575
+    },
+    "e2e": {
+      "faithfulness": 0.9378,
+      "abstention_correctness": 1.0,
+      "citation_validity": 1.0,
+      "latency_p50_ms": 238.3,
+      "latency_p95_ms": 299.8
+    }
+  },
+  "thresholds": {
+    "max_recall5_drop": 0.02,
+    "min_faithfulness": 0.85,
+    "max_p95_latency_ms": 1000.0,
+    "min_abstention_correctness": 1.0,
+    "min_citation_validity": 0.95
+  }
+}

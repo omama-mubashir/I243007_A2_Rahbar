@@ -1,0 +1,392 @@
+{
+  "total_live_queries": 40,
+  "total_golden_questions": 27,
+  "similarity_threshold": 0.42,
+  "covered_queries_count": 27,
+  "uncovered_queries_count": 13,
+  "coverage_percentage": 67.5,
+  "meets_target_85_pct": false,
+  "uncovered_by_topic": {
+    "student_conduct": [
+      {
+        "id": "l24",
+        "query": "What are the disciplinary penalties for academic dishonesty and cheating in final exams?",
+        "topic": "student_conduct",
+        "best_similarity": 0.2644,
+        "closest_golden_question": "What is the mandatory attendance percentage required to be eligible for terminal final examinations?"
+      }
+    ],
+    "hostel": [
+      {
+        "id": "l29",
+        "query": "What is the room allotment procedure and security deposit for campus hostel accommodation?",
+        "topic": "hostel",
+        "best_similarity": 0.0832,
+        "closest_golden_question": "What is the application deadline and sabbatical leave allowance for tenured visiting faculty professors?"
+      },
+      {
+        "id": "l30",
+        "query": "Can hostel residents stay in their rooms during the summer semester break?",
+        "topic": "hostel",
+        "best_similarity": 0.2097,
+        "closest_golden_question": "How is the semester grade point average SGPA computed from course quality points and registered credit hours?"
+      },
+      {
+        "id": "l31",
+        "query": "What are the night curfew hours and guest policies for university student hostels?",
+        "topic": "hostel",
+        "best_similarity": 0.2308,
+        "closest_golden_question": "What is the lifetime mailbox storage capacity quota provided to graduated university alumni accounts?"
+      },
+      {
+        "id": "l32",
+        "query": "Are laundry and ironing facilities included in the hostel accommodation charges?",
+        "topic": "hostel",
+        "best_similarity": 0.1071,
+        "closest_golden_question": "What is the minimum passing threshold percentage of absolute marks in a course?"
+      }
+    ],
+    "transport": [
+      {
+        "id": "l33",
+        "query": "Which bus stops in Rawalpindi are covered by the university shuttle transport routes?",
+        "topic": "transport",
+        "best_similarity": 0.1652,
+        "closest_golden_question": "What are the patent licensing royalty splits for joint research conducted with international university consortia?"
+      },
+      {
+        "id": "l34",
+        "query": "How do students apply for the semester bus transport pass and smart card?",
+        "topic": "transport",
+        "best_similarity": 0.1553,
+        "closest_golden_question": "How does repeated course grade replacement differ between the old 2023 undergraduate regulations and the 2026 rules regarding grade caps?"
+      },
+      {
+        "id": "l35",
+        "query": "What is the monthly transport fee for university shuttle service Route 11 covering Rawalpindi?",
+        "topic": "transport",
+        "best_similarity": 0.1712,
+        "closest_golden_question": "What percentage of tuition fee is refunded if course withdrawal is submitted during the second week of classes?"
+      },
+      {
+        "id": "l36",
+        "query": "Are transport shuttle routes operational during weekend examination sessions?",
+        "topic": "transport",
+        "best_similarity": 0.1795,
+        "closest_golden_question": "What percentage of tuition fee is refunded if course withdrawal is submitted during the second week of classes?"
+      }
+    ],
+    "cafeteria": [
+      {
+        "id": "l37",
+        "query": "What are the daily operating hours and lunch timings at the campus student cafeteria?",
+        "topic": "cafeteria",
+        "best_similarity": 0.1397,
+        "closest_golden_question": "Under what condition is an undergraduate student placed on Academic Probation?"
+      },
+      {
+        "id": "l38",
+        "query": "Is there a subsidized student lunch meal plan or monthly mess card available on campus?",
+        "topic": "cafeteria",
+        "best_similarity": 0.1573,
+        "closest_golden_question": "What is the role and equity sharing guideline under the faculty entrepreneurship policy?"
+      },
+      {
+        "id": "l39",
+        "query": "What private food vendors and tea stalls operate inside the student center?",
+        "topic": "cafeteria",
+        "best_similarity": 0.2451,
+        "closest_golden_question": "If a student already placed on academic warning fails to recover a 2.00 CGPA across subsequent semesters, what progressive sanctions occur before formal dismissal?"
+      },
+      {
+        "id": "l40",
+        "query": "Where can students file hygiene complaints regarding cafeteria food quality?",
+        "topic": "cafeteria",
+        "best_similarity": 0.1984,
+        "closest_golden_question": "What are the rules regarding incomplete grade 'I' resolution timeline?"
+      }
+    ]
+  },
+  "detailed_matches": [
+    {
+      "live_id": "l01",
+      "query": "What minimum CGPA does a student need to maintain to stay off academic warning?",
+      "best_score": 0.9577,
+      "covered": true,
+      "closest_golden": "What minimum CGPA does an undergraduate student need to maintain to stay off academic warning?"
+    },
+    {
+      "live_id": "l02",
+      "query": "What is the mandatory attendance percentage required to be eligible for terminal exams?",
+      "best_score": 0.8481,
+      "covered": true,
+      "closest_golden": "What is the mandatory attendance percentage required to be eligible for terminal final examinations?"
+    },
+    {
+      "live_id": "l03",
+      "query": "What is the minimum passing threshold percentage of absolute marks in an undergraduate course?",
+      "best_score": 0.9304,
+      "covered": true,
+      "closest_golden": "What is the minimum passing threshold percentage of absolute marks in a course?"
+    },
+    {
+      "live_id": "l04",
+      "query": "What grade point numerical value is assigned to a letter grade of B+?",
+      "best_score": 1.0,
+      "covered": true,
+      "closest_golden": "What grade point numerical value is assigned to a letter grade of B+?"
+    },
+    {
+      "live_id": "l05",
+      "query": "What is the minimum grade required to satisfy downstream prerequisite requirements in computing?",
+      "best_score": 0.8886,
+      "covered": true,
+      "closest_golden": "What is the minimum grade required to satisfy downstream prerequisite requirements in BS computing programs?"
+    },
+    {
+      "live_id": "l06",
+      "query": "What is the regular per credit hour tuition fee for BS undergraduate programs?",
+      "best_score": 1.0,
+      "covered": true,
+      "closest_golden": "What is the regular per credit hour tuition fee for BS undergraduate programs?"
+    },
+    {
+      "live_id": "l07",
+      "query": "What percentage of tuition fee is refunded if withdrawal is submitted during the second week of classes?",
+      "best_score": 0.9665,
+      "covered": true,
+      "closest_golden": "What percentage of tuition fee is refunded if course withdrawal is submitted during the second week of classes?"
+    },
+    {
+      "live_id": "l08",
+      "query": "What semester GPA qualifies an undergraduate student for placement on the Dean's Honour List?",
+      "best_score": 1.0,
+      "covered": true,
+      "closest_golden": "What semester GPA qualifies an undergraduate student for placement on the Dean's Honour List?"
+    },
+    {
+      "live_id": "l09",
+      "query": "What are the rules regarding incomplete grade I resolution timeline?",
+      "best_score": 1.0,
+      "covered": true,
+      "closest_golden": "What are the rules regarding incomplete grade 'I' resolution timeline?"
+    },
+    {
+      "live_id": "l10",
+      "query": "What notation appears on transcript for courses dropped between week 2 and week 10 under 2026 rules?",
+      "best_score": 1.0,
+      "covered": true,
+      "closest_golden": "What notation appears on the transcript for courses dropped between week 2 and week 10 under 2026 rules?"
+    },
+    {
+      "live_id": "l11",
+      "query": "Under what condition is an undergraduate student placed on Academic Probation?",
+      "best_score": 1.0,
+      "covered": true,
+      "closest_golden": "Under what condition is an undergraduate student placed on Academic Probation?"
+    },
+    {
+      "live_id": "l12",
+      "query": "What is the university policy regarding uncredited submission of Generative AI content in assignments?",
+      "best_score": 0.8992,
+      "covered": true,
+      "closest_golden": "What is the policy regarding uncredited submission of Generative AI content in academic assignments?"
+    },
+    {
+      "live_id": "l13",
+      "query": "How are semester quality points calculated from course credit hours and letter grade points?",
+      "best_score": 1.0,
+      "covered": true,
+      "closest_golden": "How are semester quality points calculated from course credit hours and letter grade points?"
+    },
+    {
+      "live_id": "l14",
+      "query": "What is the maximum permissible course load per regular semester without special Dean approval?",
+      "best_score": 1.0,
+      "covered": true,
+      "closest_golden": "What is the maximum permissible course load per regular semester without special Dean approval?"
+    },
+    {
+      "live_id": "l15",
+      "query": "What is the role and equity sharing guideline under the faculty entrepreneurship policy?",
+      "best_score": 1.0,
+      "covered": true,
+      "closest_golden": "What is the role and equity sharing guideline under the faculty entrepreneurship policy?"
+    },
+    {
+      "live_id": "l16",
+      "query": "What are the formal graduation requirements and minimum CGPA needed to earn a BS degree?",
+      "best_score": 1.0,
+      "covered": true,
+      "closest_golden": "What are the formal graduation requirements and minimum CGPA needed to earn a BS degree?"
+    },
+    {
+      "live_id": "l17",
+      "query": "If a student on academic warning fails to recover a 2.00 CGPA across semesters, what sanctions occur?",
+      "best_score": 0.863,
+      "covered": true,
+      "closest_golden": "If a student already placed on academic warning fails to recover a 2.00 CGPA across subsequent semesters, what progressive sanctions occur before formal dismissal?"
+    },
+    {
+      "live_id": "l18",
+      "query": "How does repeated course grade replacement differ between old 2023 regulations and 2026 rules?",
+      "best_score": 0.8815,
+      "covered": true,
+      "closest_golden": "How does repeated course grade replacement differ between the old 2023 undergraduate regulations and the 2026 rules regarding grade caps?"
+    },
+    {
+      "live_id": "l19",
+      "query": "What is the exact marks percentage range corresponding to a letter grade of A in grading policy?",
+      "best_score": 0.9126,
+      "covered": true,
+      "closest_golden": "What is the exact marks percentage range corresponding to a letter grade of A in the official university grading policy?"
+    },
+    {
+      "live_id": "l20",
+      "query": "What CGPA is required to avoid academic warning in undergraduate studies?",
+      "best_score": 0.5217,
+      "covered": true,
+      "closest_golden": "What minimum CGPA does an undergraduate student need to maintain to stay off academic warning?"
+    },
+    {
+      "live_id": "l21",
+      "query": "What attendance percentage is strictly mandated to sit for terminal final exams?",
+      "best_score": 0.5709,
+      "covered": true,
+      "closest_golden": "What is the mandatory attendance percentage required to be eligible for terminal final examinations?"
+    },
+    {
+      "live_id": "l22",
+      "query": "Can an undergraduate student take an overload beyond 18 credit hours per regular semester?",
+      "best_score": 0.4767,
+      "covered": true,
+      "closest_golden": "What is the regular per credit hour tuition fee for BS undergraduate programs?"
+    },
+    {
+      "live_id": "l23",
+      "query": "What is the deadline for resolving an incomplete grade I before it turns into an F?",
+      "best_score": 0.4834,
+      "covered": true,
+      "closest_golden": "What are the rules regarding incomplete grade 'I' resolution timeline?"
+    },
+    {
+      "live_id": "l24",
+      "query": "What are the disciplinary penalties for academic dishonesty and cheating in final exams?",
+      "best_score": 0.2644,
+      "covered": false,
+      "closest_golden": "What is the mandatory attendance percentage required to be eligible for terminal final examinations?"
+    },
+    {
+      "live_id": "l25",
+      "query": "How is the semester grade point average SGPA computed from quality points?",
+      "best_score": 0.8417,
+      "covered": true,
+      "closest_golden": "How is the semester grade point average SGPA computed from course quality points and registered credit hours?"
+    },
+    {
+      "live_id": "l26",
+      "query": "What is the tuition fee refund schedule if admission is canceled after classes start?",
+      "best_score": 0.4717,
+      "covered": true,
+      "closest_golden": "What percentage of tuition fee is refunded if course withdrawal is submitted during the second week of classes?"
+    },
+    {
+      "live_id": "l27",
+      "query": "What is the minimum grade point average needed for placement on the Dean's List?",
+      "best_score": 0.5325,
+      "covered": true,
+      "closest_golden": "What semester GPA qualifies an undergraduate student for placement on the Dean's Honour List?"
+    },
+    {
+      "live_id": "l28",
+      "query": "What is the policy for repeating a course with an existing grade of C or D?",
+      "best_score": 0.8199,
+      "covered": true,
+      "closest_golden": "What are the rules regarding repeating an undergraduate course with an existing grade of C or D?"
+    },
+    {
+      "live_id": "l29",
+      "query": "What is the room allotment procedure and security deposit for campus hostel accommodation?",
+      "best_score": 0.0832,
+      "covered": false,
+      "closest_golden": "What is the application deadline and sabbatical leave allowance for tenured visiting faculty professors?"
+    },
+    {
+      "live_id": "l30",
+      "query": "Can hostel residents stay in their rooms during the summer semester break?",
+      "best_score": 0.2097,
+      "covered": false,
+      "closest_golden": "How is the semester grade point average SGPA computed from course quality points and registered credit hours?"
+    },
+    {
+      "live_id": "l31",
+      "query": "What are the night curfew hours and guest policies for university student hostels?",
+      "best_score": 0.2308,
+      "covered": false,
+      "closest_golden": "What is the lifetime mailbox storage capacity quota provided to graduated university alumni accounts?"
+    },
+    {
+      "live_id": "l32",
+      "query": "Are laundry and ironing facilities included in the hostel accommodation charges?",
+      "best_score": 0.1071,
+      "covered": false,
+      "closest_golden": "What is the minimum passing threshold percentage of absolute marks in a course?"
+    },
+    {
+      "live_id": "l33",
+      "query": "Which bus stops in Rawalpindi are covered by the university shuttle transport routes?",
+      "best_score": 0.1652,
+      "covered": false,
+      "closest_golden": "What are the patent licensing royalty splits for joint research conducted with international university consortia?"
+    },
+    {
+      "live_id": "l34",
+      "query": "How do students apply for the semester bus transport pass and smart card?",
+      "best_score": 0.1553,
+      "covered": false,
+      "closest_golden": "How does repeated course grade replacement differ between the old 2023 undergraduate regulations and the 2026 rules regarding grade caps?"
+    },
+    {
+      "live_id": "l35",
+      "query": "What is the monthly transport fee for university shuttle service Route 11 covering Rawalpindi?",
+      "best_score": 0.1712,
+      "covered": false,
+      "closest_golden": "What percentage of tuition fee is refunded if course withdrawal is submitted during the second week of classes?"
+    },
+    {
+      "live_id": "l36",
+      "query": "Are transport shuttle routes operational during weekend examination sessions?",
+      "best_score": 0.1795,
+      "covered": false,
+      "closest_golden": "What percentage of tuition fee is refunded if course withdrawal is submitted during the second week of classes?"
+    },
+    {
+      "live_id": "l37",
+      "query": "What are the daily operating hours and lunch timings at the campus student cafeteria?",
+      "best_score": 0.1397,
+      "covered": false,
+      "closest_golden": "Under what condition is an undergraduate student placed on Academic Probation?"
+    },
+    {
+      "live_id": "l38",
+      "query": "Is there a subsidized student lunch meal plan or monthly mess card available on campus?",
+      "best_score": 0.1573,
+      "covered": false,
+      "closest_golden": "What is the role and equity sharing guideline under the faculty entrepreneurship policy?"
+    },
+    {
+      "live_id": "l39",
+      "query": "What private food vendors and tea stalls operate inside the student center?",
+      "best_score": 0.2451,
+      "covered": false,
+      "closest_golden": "If a student already placed on academic warning fails to recover a 2.00 CGPA across subsequent semesters, what progressive sanctions occur before formal dismissal?"
+    },
+    {
+      "live_id": "l40",
+      "query": "Where can students file hygiene complaints regarding cafeteria food quality?",
+      "best_score": 0.1984,
+      "covered": false,
+      "closest_golden": "What are the rules regarding incomplete grade 'I' resolution timeline?"
+    }
+  ]
+}

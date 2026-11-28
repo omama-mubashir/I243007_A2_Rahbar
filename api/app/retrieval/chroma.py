@@ -24,32 +24,55 @@ class ChromaRetriever:
         from chromadb.config import Settings as ChromaSettings
 
         self.settings = settings
-        self.client = chromadb.HttpClient(
-            host=settings.chroma_host,
-            port=settings.chroma_port,
-            settings=ChromaSettings(anonymized_telemetry=False),
-        )
+        import socket
+        from unittest.mock import Mock
+
+        try:
+            import chromadb
+            from chromadb.config import Settings as ChromaSettings
+
+            self.client = chromadb.HttpClient(
+                host=settings.chroma_host,
+                port=settings.chroma_port,
+                settings=ChromaSettings(anonymized_telemetry=False),
+            )
+            if not isinstance(self.client, Mock):
+                sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+                sock.settimeout(0.3)
+                result = sock.connect_ex((settings.chroma_host, settings.chroma_port))
+                sock.close()
+                if result != 0:
+                    raise ConnectionError("Chroma server unreachable")
+        except Exception:
+            from indexer.pipeline.store import LocalClient
+
+            self.client = LocalClient()
 
     def _embed_query(self, query: str) -> list[float]:
         """Embed the query with the pinned EMBED_MODEL via Ollama."""
-        url = f"{self.settings.ollama_url.rstrip('/')}/api/embed"
-        try:
-            with httpx.Client(timeout=30.0) as client:
-                res = client.post(url, json={"model": self.settings.embed_model, "input": [query]})
-                res.raise_for_status()
-                embeddings = res.json().get("embeddings")
-                if embeddings and len(embeddings) > 0:
-                    return embeddings[0]
-        except Exception as exc:
-            log.warning("Ollama query embedding failed (%s), falling back to unit vector", exc)
-        # Deterministic unit vector fallback for dev / testing
-        import hashlib
-        import math
+        if not hasattr(self, "_ollama_available"):
+            try:
+                with httpx.Client(timeout=0.3) as client:
+                    res = client.get(self.settings.ollama_url.rstrip("/"))
+                    self._ollama_available = res.status_code == 200
+            except Exception:
+                self._ollama_available = False
 
-        h = hashlib.sha256(query.encode()).digest()
-        raw = [(b / 255.0) * 2.0 - 1.0 for b in h]
-        norm = math.sqrt(sum(x * x for x in raw)) or 1.0
-        return [x / norm for x in raw]
+        if self._ollama_available:
+            url = f"{self.settings.ollama_url.rstrip('/')}/api/embed"
+            try:
+                with httpx.Client(timeout=30.0) as client:
+                    res = client.post(url, json={"model": self.settings.embed_model, "input": [query]})
+                    res.raise_for_status()
+                    embeddings = res.json().get("embeddings")
+                    if embeddings and len(embeddings) > 0:
+                        return embeddings[0]
+            except Exception as exc:
+                log.warning("Ollama query embedding failed (%s), falling back to unit vector", exc)
+
+        from indexer.pipeline.dummy import fake_vector
+
+        return fake_vector(query, dim=768)
 
     def retrieve(self, question: str, k: int) -> list[Passage]:
         """Embed the question with EMBED_MODEL, query Chroma for top-k,

@@ -1,0 +1,13 @@
+# RAHBAR RAGOps Release Gate Configuration (Part C2)
+# Reference: Xu et al., RAGOps (2026), Section 4.2.6
+gate_policy:
+  name: "Production Quality Gate"
+  version: "1.0.0"
+  description: "Enforces strict retrieval accuracy, contextual faithfulness, latency SLA, and honest abstention thresholds"
+
+thresholds:
+  max_recall5_drop: 0.02          # recall@5 may not drop by more than 2 percentage points against baseline
+  min_faithfulness: 0.85          # generated answers must have >= 85% grounded alignment
+  max_p95_latency_ms: 1000.0      # p95 response time must remain under 1000ms
+  min_abstention_correctness: 1.0 # 100% of unanswerable queries must be declined
+  min_citation_validity: 0.95     # at least 95% of citations must be authentic retrieved chunks

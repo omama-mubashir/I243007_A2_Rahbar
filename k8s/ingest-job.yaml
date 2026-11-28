@@ -1,0 +1,53 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: rahbar-ingest-job
+  namespace: rahbar
+  labels:
+    app.kubernetes.io/name: rahbar-ingest-job
+    app.kubernetes.io/component: indexer
+spec:
+  backoffLimit: 2
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: rahbar-ingest-job
+    spec:
+      serviceAccountName: rahbar-indexer
+      restartPolicy: OnFailure
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+      containers:
+        - name: indexer
+          image: omamamubashir/rahbar-indexer:latest
+          imagePullPolicy: IfNotPresent
+          command: ["python", "-m", "indexer.pipeline.run", "--batch", "batch_b", "--corpus", "/data/corpus/batch_b"]
+          envFrom:
+            - configMapRef:
+                name: rahbar-config
+          env:
+            - name: CHROMA_HOST
+              value: "chroma"
+            - name: CHROMA_PORT
+              value: "8000"
+            - name: CHROMA_COLLECTION
+              value: "rahbar"
+            - name: VERIFY_QUALITY
+              value: "true"
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+            limits:
+              cpu: 1000m
+              memory: 1536Mi
+          volumeMounts:
+            - name: shared-data
+              mountPath: /data
+      volumes:
+        - name: shared-data
+          persistentVolumeClaim:
+            claimName: rahbar-data-pvc

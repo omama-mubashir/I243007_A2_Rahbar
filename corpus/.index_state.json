@@ -1,0 +1,107 @@
+{
+  "undergraduate-academic-rules-aug-2023.pdf": {
+    "hash": "8289c2c9f310e9a86e38979911ef958f6355217e20dd7abf6bfbeee184904aa8",
+    "version": "2023-08",
+    "superseded": true,
+    "chunks_count": 27,
+    "timestamp": "2026-11-28T10:27:21Z"
+  },
+  "academic-rules-handbook-jun-2026.pdf": {
+    "hash": "2f71c3dfe3bed1c793312ba32a6a827cce152701ea3912fbbfec6a57e95f996e",
+    "version": "2026-06",
+    "superseded": false,
+    "chunks_count": 366,
+    "timestamp": "2026-11-28T10:27:21Z"
+  },
+  "prospectus-2026-academic-rules-and-regulations.pdf": {
+    "hash": "58db0712a39c96b5b4e99ab6d5eb36c5f2c280b6d45c7ecde329e3699fc3e5a4",
+    "version": "2026",
+    "superseded": true,
+    "chunks_count": 39,
+    "timestamp": "2026-11-28T10:27:21Z"
+  },
+  "student-handbook-jun-2026.pdf": {
+    "hash": "35cfd84d26c7463da60316ef4b040a9cc9c3674c2e5636aac7463314adb496aa",
+    "version": "2026-06",
+    "superseded": false,
+    "chunks_count": 312,
+    "timestamp": "2026-11-28T10:27:21Z"
+  },
+  "annual-report-2019-20.pdf": {
+    "hash": "fa09a500700ea94dc3ad943ce56edfbace8d911bb4a7d07890dca9fb184c870a",
+    "version": "2019-20",
+    "superseded": true,
+    "chunks_count": 67,
+    "timestamp": "2026-11-28T10:27:21Z"
+  },
+  "annual-report-2023-24.pdf": {
+    "hash": "ec036b1a2ba1fe921e1e922b58edf97ac98779d37d31b7771d0dc3ee51ba81c1",
+    "version": "2023-24",
+    "superseded": false,
+    "chunks_count": 203,
+    "timestamp": "2026-11-28T10:27:21Z"
+  },
+  "fee-structure-page.html": {
+    "hash": "a3805158d88a9015793a47ab6132da4232e1283f7d2439ba023a47711ddc7e2e",
+    "version": "2026-27",
+    "superseded": false,
+    "chunks_count": 11,
+    "timestamp": "2026-11-28T10:27:21Z"
+  },
+  "grading-page.html": {
+    "hash": "b0cc5ea95c27ba148df766450092c3fb41cd9c840a3de54820169d468051ac0d",
+    "version": "2026",
+    "superseded": false,
+    "chunks_count": 12,
+    "timestamp": "2026-11-28T10:27:21Z"
+  },
+  "faculty-entrepreneurship-and-technical-start-ups-policy.pdf": {
+    "hash": "40fca961ca8072937499bcc78d71072896064147ce11ae47e6effe0daefd3d2f",
+    "version": "2022-05",
+    "superseded": false,
+    "chunks_count": 8,
+    "timestamp": "2026-11-28T10:27:21Z"
+  },
+  "batch_b_01_exact_dup_grading.md": {
+    "hash": "f8e565d3a7ac7d917c7536c4330eeb2ee3bb247e242676ac3583438bb9152a48",
+    "version": "2026",
+    "superseded": false,
+    "chunks_count": 1,
+    "timestamp": "2026-11-28T11:11:40Z"
+  },
+  "batch_b_03_near_dup_grading.md": {
+    "hash": "c957cf34db480483578424b7416519f512911dc9765645bd3f062ea7d08b23a4",
+    "version": "2026",
+    "superseded": false,
+    "chunks_count": 1,
+    "timestamp": "2026-11-28T11:11:40Z"
+  },
+  "batch_b_06_academic_rules_2027.md": {
+    "hash": "ff2da2d01db291fd9a7af853083083c9bcb456b97a32a6b5f27af41c6e66c14f",
+    "version": "2027-01",
+    "superseded": false,
+    "chunks_count": 2,
+    "timestamp": "2026-11-28T11:11:40Z"
+  },
+  "batch_b_08_transport_policy_2026.md": {
+    "hash": "79ec357c0e79be278ef0f73fe9fa41164122bb7f96983b1129ae957a69d7c8f2",
+    "version": "2026",
+    "superseded": false,
+    "chunks_count": 2,
+    "timestamp": "2026-11-28T11:11:40Z"
+  },
+  "batch_b_09_library_policy_2026.md": {
+    "hash": "731942990c6acc63af9c38ef17cf6d6806a4a717e60f816a815574fafd61f36c",
+    "version": "2026",
+    "superseded": false,
+    "chunks_count": 2,
+    "timestamp": "2026-11-28T11:11:40Z"
+  },
+  "batch_b_10_hostel_policy_2026.md": {
+    "hash": "66738e35e8ef58369f421dc74c29c115a50a2db930b55d891961cd5447fc12e2",
+    "version": "2026",
+    "superseded": false,
+    "chunks_count": 2,
+    "timestamp": "2026-11-28T11:11:40Z"
+  }
+}

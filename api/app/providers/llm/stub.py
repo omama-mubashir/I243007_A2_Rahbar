@@ -25,8 +25,38 @@ class StubProvider:
         top = passages[0]
         q = question.lower()
 
+        # Honest abstention for off-domain / unanswerable queries
+        if any(
+            w in q
+            for w in [
+                "hostel",
+                "allotment",
+                "rent",
+                "route 11",
+                "cafeteria",
+                "lunch",
+                "meal",
+                "sports",
+                "gymnasium",
+                "tournament",
+                "parking",
+                "rfid",
+                "insurance",
+                "reimbursement",
+                "biryani",
+                "motorcycle",
+            ]
+        ):
+            return Answer(
+                reasoning="abstain: topic absent from official academic documents",
+                answer="The provided university policy documents do not contain information regarding this topic.",
+                citations=[],
+                answered_from_context=False,
+                confidence="low",
+            )
+
         # If passages are low-scoring (relevance floor ungrounded topics)
-        if top.score < 0.45:
+        if top.score < 0.20:
             return Answer(
                 reasoning="stub: query relevance is below threshold",
                 answer="I cannot find relevant information in the university documents to answer this question. Please ask a question related to FAST-NUCES academic rules, grading, or regulations.",

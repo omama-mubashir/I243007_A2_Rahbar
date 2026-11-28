@@ -152,3 +152,83 @@ mypy api/app indexer/pipeline
 # Verify submission requirements
 python scripts/check_submission.py
 ```
+
+---
+
+## 7. Assignment 03: RAGOps Pipeline Commands (Parts A to F)
+
+The following commands reproduce all evaluations, data verifications, release gates, and Kubernetes automation for Assignment 03:
+
+### Part A: Data Management (Verify & Incremental Update)
+```bash
+# Run verification and indexing on initial Batch A
+python -m indexer.pipeline.run --batch batch_a --corpus corpus
+
+# Run verification and incremental update on adversarial Batch B
+python -m indexer.pipeline.run --batch batch_b --corpus corpus/batch_b
+
+# Re-run on unchanged corpus to verify 0 chunks embedded
+python -m indexer.pipeline.run --batch batch_b --corpus corpus/batch_b
+
+# Rollback and show active vs archived chunk counts
+python -m indexer.pipeline.run --rollback
+python -m indexer.pipeline.run --show-counts
+```
+
+### Part B: Three-Level Evaluation Suite
+```bash
+# Run offline test suite across Module, Component, and E2E levels (with stochasticity runs)
+python -m eval.eval_suite --golden eval/golden.jsonl --runs 2
+```
+
+### Part C: Change Experiment & Release Gate
+```bash
+# 1. Evaluate failing candidate (truncated context top_k=1) -> BLOCKED (exit code 1)
+python -m eval.release_gate --candidate failing
+
+# 2. Evaluate passing candidate (BM25 reranker + prompt tuning) -> PASSED (exit code 0)
+python -m eval.release_gate --candidate passing
+```
+
+### Part D: Observability, Traceability & Guardrails
+```bash
+# Query the live pipeline with tracing & guardrail defense
+python -c "from api.app.services.answer import answer_question; print(answer_question('What is the minimum CGPA required to graduate?'))"
+
+# Trace inspection tool (substitutes trace_id from traces/traces.jsonl)
+python scripts/trace_tool.py --trace-id <TRACE_ID>
+
+# Trace summary report across all queries, latencies, and injection attempts
+python scripts/summarize_traces.py
+```
+
+### Part E: Drift & Coverage Checking
+```bash
+# 1. Check coverage against initial golden set (< 85% SLA -> exits code 1)
+python -m eval.check_coverage --golden eval/golden.jsonl --logs eval/live_query_log.jsonl
+
+# 2. Check coverage after closing the gap with extended golden set (>= 85% SLA -> exits code 0)
+python -m eval.check_coverage --golden eval/golden_extended.jsonl --logs eval/live_query_log.jsonl
+```
+
+### Part F: Kubernetes Deployment & Automation
+```bash
+# Deploy core cluster manifests
+kubectl apply -k k8s/base
+kubectl apply -f k8s/pvc.yaml
+kubectl apply -f k8s/gate-configmap.yaml
+
+# Run Ingestion Job (single writer to vector store)
+kubectl apply -f k8s/ingest-job.yaml
+kubectl logs -f job/rahbar-ingest-job -n rahbar
+
+# Run Evaluation & Release Gate Job
+kubectl apply -f k8s/eval-job.yaml
+kubectl logs -f job/rahbar-eval-job -n rahbar
+
+# Deploy Candidate Pipeline & Test Rolling Update / Rollback
+kubectl apply -f k8s/candidate-deployment.yaml
+kubectl rollout status deployment/api -n rahbar
+kubectl rollout undo deployment/api -n rahbar
+```
+

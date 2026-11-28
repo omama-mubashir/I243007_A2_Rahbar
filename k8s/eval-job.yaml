@@ -1,0 +1,53 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: rahbar-eval-job
+  namespace: rahbar
+  labels:
+    app.kubernetes.io/name: rahbar-eval-job
+    app.kubernetes.io/component: evaluation
+spec:
+  backoffLimit: 0   # Fail immediately if gate fails
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: rahbar-eval-job
+    spec:
+      serviceAccountName: rahbar-api
+      restartPolicy: Never
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+      containers:
+        - name: evaluator
+          image: omamamubashir/rahbar-api:latest
+          imagePullPolicy: IfNotPresent
+          command: ["python", "-m", "eval.release_gate", "--candidate", "passing", "--output", "/data/eval/results/eval_job_result.json"]
+          envFrom:
+            - configMapRef:
+                name: rahbar-gate-config
+            - configMapRef:
+                name: rahbar-config
+          env:
+            - name: CHROMA_HOST
+              value: "chroma"
+            - name: CHROMA_PORT
+              value: "8000"
+            - name: CHROMA_COLLECTION
+              value: "rahbar"
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+            limits:
+              cpu: 1000m
+              memory: 1536Mi
+          volumeMounts:
+            - name: shared-data
+              mountPath: /data
+      volumes:
+        - name: shared-data
+          persistentVolumeClaim:
+            claimName: rahbar-data-pvc

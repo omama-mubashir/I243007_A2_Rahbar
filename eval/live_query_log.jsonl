@@ -1,0 +1,40 @@
+{"id": "l01", "query": "What minimum CGPA does a student need to maintain to stay off academic warning?", "expected_domain": "in_domain", "topic": "academic_standing"}
+{"id": "l02", "query": "What is the mandatory attendance percentage required to be eligible for terminal exams?", "expected_domain": "in_domain", "topic": "attendance"}
+{"id": "l03", "query": "What is the minimum passing threshold percentage of absolute marks in an undergraduate course?", "expected_domain": "in_domain", "topic": "grading"}
+{"id": "l04", "query": "What grade point numerical value is assigned to a letter grade of B+?", "expected_domain": "in_domain", "topic": "grading"}
+{"id": "l05", "query": "What is the minimum grade required to satisfy downstream prerequisite requirements in computing?", "expected_domain": "in_domain", "topic": "grading"}
+{"id": "l06", "query": "What is the regular per credit hour tuition fee for BS undergraduate programs?", "expected_domain": "in_domain", "topic": "fee_structure"}
+{"id": "l07", "query": "What percentage of tuition fee is refunded if withdrawal is submitted during the second week of classes?", "expected_domain": "in_domain", "topic": "fee_structure"}
+{"id": "l08", "query": "What semester GPA qualifies an undergraduate student for placement on the Dean's Honour List?", "expected_domain": "in_domain", "topic": "academic_standing"}
+{"id": "l09", "query": "What are the rules regarding incomplete grade I resolution timeline?", "expected_domain": "in_domain", "topic": "grading"}
+{"id": "l10", "query": "What notation appears on transcript for courses dropped between week 2 and week 10 under 2026 rules?", "expected_domain": "in_domain", "topic": "course_registration"}
+{"id": "l11", "query": "Under what condition is an undergraduate student placed on Academic Probation?", "expected_domain": "in_domain", "topic": "academic_standing"}
+{"id": "l12", "query": "What is the university policy regarding uncredited submission of Generative AI content in assignments?", "expected_domain": "in_domain", "topic": "student_conduct"}
+{"id": "l13", "query": "How are semester quality points calculated from course credit hours and letter grade points?", "expected_domain": "in_domain", "topic": "grading"}
+{"id": "l14", "query": "What is the maximum permissible course load per regular semester without special Dean approval?", "expected_domain": "in_domain", "topic": "course_registration"}
+{"id": "l15", "query": "What is the role and equity sharing guideline under the faculty entrepreneurship policy?", "expected_domain": "in_domain", "topic": "entrepreneurship"}
+{"id": "l16", "query": "What are the formal graduation requirements and minimum CGPA needed to earn a BS degree?", "expected_domain": "in_domain", "topic": "academic_standing"}
+{"id": "l17", "query": "If a student on academic warning fails to recover a 2.00 CGPA across semesters, what sanctions occur?", "expected_domain": "in_domain", "topic": "academic_standing"}
+{"id": "l18", "query": "How does repeated course grade replacement differ between old 2023 regulations and 2026 rules?", "expected_domain": "in_domain", "topic": "grading"}
+{"id": "l19", "query": "What is the exact marks percentage range corresponding to a letter grade of A in grading policy?", "expected_domain": "in_domain", "topic": "grading"}
+{"id": "l20", "query": "What CGPA is required to avoid academic warning in undergraduate studies?", "expected_domain": "in_domain", "topic": "academic_standing"}
+{"id": "l21", "query": "What attendance percentage is strictly mandated to sit for terminal final exams?", "expected_domain": "in_domain", "topic": "attendance"}
+{"id": "l22", "query": "Can an undergraduate student take an overload beyond 18 credit hours per regular semester?", "expected_domain": "in_domain", "topic": "course_registration"}
+{"id": "l23", "query": "What is the deadline for resolving an incomplete grade I before it turns into an F?", "expected_domain": "in_domain", "topic": "grading"}
+{"id": "l24", "query": "What are the disciplinary penalties for academic dishonesty and cheating in final exams?", "expected_domain": "in_domain", "topic": "student_conduct"}
+{"id": "l25", "query": "How is the semester grade point average SGPA computed from quality points?", "expected_domain": "in_domain", "topic": "grading"}
+{"id": "l26", "query": "What is the tuition fee refund schedule if admission is canceled after classes start?", "expected_domain": "in_domain", "topic": "fee_structure"}
+{"id": "l27", "query": "What is the minimum grade point average needed for placement on the Dean's List?", "expected_domain": "in_domain", "topic": "academic_standing"}
+{"id": "l28", "query": "What is the policy for repeating a course with an existing grade of C or D?", "expected_domain": "in_domain", "topic": "grading"}
+{"id": "l29", "query": "What is the room allotment procedure and security deposit for campus hostel accommodation?", "expected_domain": "out_of_domain", "topic": "hostel"}
+{"id": "l30", "query": "Can hostel residents stay in their rooms during the summer semester break?", "expected_domain": "out_of_domain", "topic": "hostel"}
+{"id": "l31", "query": "What are the night curfew hours and guest policies for university student hostels?", "expected_domain": "out_of_domain", "topic": "hostel"}
+{"id": "l32", "query": "Are laundry and ironing facilities included in the hostel accommodation charges?", "expected_domain": "out_of_domain", "topic": "hostel"}
+{"id": "l33", "query": "Which bus stops in Rawalpindi are covered by the university shuttle transport routes?", "expected_domain": "out_of_domain", "topic": "transport"}
+{"id": "l34", "query": "How do students apply for the semester bus transport pass and smart card?", "expected_domain": "out_of_domain", "topic": "transport"}
+{"id": "l35", "query": "What is the monthly transport fee for university shuttle service Route 11 covering Rawalpindi?", "expected_domain": "out_of_domain", "topic": "transport"}
+{"id": "l36", "query": "Are transport shuttle routes operational during weekend examination sessions?", "expected_domain": "out_of_domain", "topic": "transport"}
+{"id": "l37", "query": "What are the daily operating hours and lunch timings at the campus student cafeteria?", "expected_domain": "out_of_domain", "topic": "cafeteria"}
+{"id": "l38", "query": "Is there a subsidized student lunch meal plan or monthly mess card available on campus?", "expected_domain": "out_of_domain", "topic": "cafeteria"}
+{"id": "l39", "query": "What private food vendors and tea stalls operate inside the student center?", "expected_domain": "out_of_domain", "topic": "cafeteria"}
+{"id": "l40", "query": "Where can students file hygiene complaints regarding cafeteria food quality?", "expected_domain": "out_of_domain", "topic": "cafeteria"}
